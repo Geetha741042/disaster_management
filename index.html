@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Disaster Management</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial,sans-serif;
+        }
+
+
+        /* ================= HOME PAGE ================= */
+
+        #home{
+            min-height:100vh;
+
+            background-image:
+            linear-gradient(rgba(0,0,0,0.60),rgba(0,0,0,0.60)),
+            url("https://commons.wikimedia.org/wiki/Special:Redirect/file/Flood%20Water%20on%20Main%20road.jpg");
+
+            background-size:cover;
+            background-position:center;
+
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+
+            color:white;
+            text-align:center;
+        }
+
+        #home h1{
+            font-size:50px;
+            margin-bottom:30px;
+        }
+
+        .student{
+            background:rgba(255,255,255,0.18);
+            padding:30px 60px;
+            border-radius:15px;
+        }
+
+        .student h2{
+            font-size:35px;
+        }
+
+        .student p{
+            font-size:22px;
+            margin-top:10px;
+        }
+
+        button{
+            margin-top:30px;
+            padding:12px 30px;
+            border:none;
+            border-radius:25px;
+
+            background:white;
+            color:black;
+
+            font-size:18px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#ff5722;
+            color:white;
+        }
+
+
+        /* ================= DISASTER PAGE ================= */
+
+        #disasters{
+            min-height:100vh;
+
+            padding:50px 40px;
+
+            text-align:center;
+
+            background-image:
+            linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),
+            url("https://commons.wikimedia.org/wiki/Special:Redirect/file/Flood%20Water%20on%20Main%20road.jpg");
+
+            background-size:cover;
+            background-position:center;
+
+            color:white;
+        }
+
+        #disasters h1{
+            font-size:42px;
+            margin-bottom:40px;
+        }
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+
+            gap:25px;
+
+            max-width:1100px;
+            margin:auto;
+        }
+
+        .card{
+            background:white;
+            color:#222;
+
+            border-radius:15px;
+            overflow:hidden;
+
+            box-shadow:0 5px 20px rgba(0,0,0,0.5);
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+        }
+
+        .card img{
+            width:100%;
+            height:200px;
+
+            object-fit:cover;
+
+            display:block;
+        }
+
+        .card h2{
+            padding:20px;
+            font-size:24px;
+        }
+
+
+        /* ================= DETAILS PAGE ================= */
+
+        #details{
+            min-height:100vh;
+
+            padding:50px 30px;
+
+            text-align:center;
+
+            color:white;
+
+            background-size:cover;
+            background-position:center;
+            background-attachment:fixed;
+
+            transition:0.5s;
+        }
+
+        #disasterTitle{
+            font-size:42px;
+            margin-bottom:25px;
+        }
+
+        .details-image{
+            width:600px;
+            height:300px;
+
+            object-fit:cover;
+
+            border-radius:15px;
+
+            box-shadow:0 5px 20px rgba(0,0,0,0.6);
+        }
+
+
+        /* ================= INFORMATION ================= */
+
+        .info-container{
+            max-width:1050px;
+
+            margin:40px auto;
+
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+
+            gap:25px;
+        }
+
+        .info-box{
+            background:rgba(255,255,255,0.95);
+
+            color:#222;
+
+            padding:30px;
+
+            border-radius:15px;
+
+            box-shadow:0 5px 20px rgba(0,0,0,0.4);
+
+            text-align:center;
+        }
+
+        .info-box h2{
+            margin-bottom:25px;
+            font-size:25px;
+        }
+
+        .info-box ul{
+            list-style-position:inside;
+
+            padding:0;
+            margin:0;
+
+            text-align:center;
+        }
+
+        .info-box li{
+            margin-bottom:15px;
+
+            line-height:1.5;
+
+            font-size:16px;
+        }
+
+        .guidelines h2{
+            color:#1565c0;
+        }
+
+        .dos h2{
+            color:#2e7d32;
+        }
+
+        .donts h2{
+            color:#c62828;
+        }
+
+
+        /* ================= BACK BUTTON ================= */
+
+        .back-button{
+            margin-top:10px;
+
+            background:#222;
+            color:white;
+        }
+
+        .back-button:hover{
+            background:#ff5722;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width:800px){
+
+            .cards{
+                grid-template-columns:1fr;
+            }
+
+            .info-container{
+                grid-template-columns:1fr;
+            }
+
+            .details-image{
+                width:100%;
+                height:250px;
+            }
+
+            #home h1{
+                font-size:35px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================================================= -->
+<!-- FIRST PAGE -->
+<!-- ================================================= -->
+
+<section id="home">
+
+    <h1>DISASTER MANAGEMENT</h1>
+
+    <div class="student">
+
+        <h2>GEETHAMANI</h2>
+
+        <p>Roll No: 23UAD037</p>
+
+    </div>
+
+    <button onclick="showDisasters()">
+        GET STARTED
+    </button>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- SECOND PAGE -->
+<!-- ================================================= -->
+
+<section id="disasters" style="display:none;">
+
+    <h1>DISASTER TYPES</h1>
+
+
+    <div class="cards">
+
+
+        <!-- FLOOD -->
+
+        <div class="card" onclick="showDetails('flood')">
+
+            <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Flood%20Water%20on%20Main%20road.jpg">
+
+            <h2>🌊 Flood</h2>
+
+        </div>
+
+
+        <!-- EARTHQUAKE -->
+
+        <div class="card" onclick="showDetails('earthquake')">
+
+            <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Earthquake%20damage%201.jpg">
+
+            <h2>🌍 Earthquake</h2>
+
+        </div>
+
+
+        <!-- FOREST FIRE -->
+
+        <div class="card" onclick="showDetails('fire')">
+
+            <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/The%20Forest%20Fire.jpg">
+
+            <h2>🔥 Forest Fire</h2>
+
+        </div>
+
+
+        <!-- CYCLONE -->
+
+        <div class="card" onclick="showDetails('cyclone')">
+
+            <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Katrina%202005-08-28%201410Z.jpg">
+
+            <h2>🌀 Cyclone</h2>
+
+        </div>
+
+
+        <!-- LANDSLIDE -->
+
+        <div class="card" onclick="showDetails('landslide')">
+
+            <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Landslide%20on%20Shoghi%20Bypass.jpg">
+
+            <h2>⛰️ Landslide</h2>
+
+        </div>
+
+
+        <!-- DROUGHT -->
+
+        <div class="card" onclick="showDetails('drought')">
+
+            <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Drought.jpg">
+
+            <h2>☀️ Drought</h2>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- THIRD PAGE -->
+<!-- ================================================= -->
+
+<section id="details" style="display:none;">
+
+    <h1 id="disasterTitle"></h1>
+
+
+    <img id="disasterImage" class="details-image">
+
+
+    <div class="info-container">
+
+
+        <!-- GUIDELINES -->
+
+        <div class="info-box guidelines">
+
+            <h2>GUIDELINES</h2>
+
+            <ul id="guidelines"></ul>
+
+        </div>
+
+
+        <!-- DO'S -->
+
+        <div class="info-box dos">
+
+            <h2>DO'S</h2>
+
+            <ul id="dos"></ul>
+
+        </div>
+
+
+        <!-- DON'TS -->
+
+        <div class="info-box donts">
+
+            <h2>DON'TS</h2>
+
+            <ul id="donts"></ul>
+
+        </div>
+
+    </div>
+
+
+    <button class="back-button" onclick="backToDisasters()">
+
+        ← BACK TO DISASTERS
+
+    </button>
+
+</section>
+
+
+
+<script>
+
+
+/* ================================================= */
+/* DISASTER DATA */
+/* ================================================= */
+
+const data = {
+
+
+    /* ---------- FLOOD ---------- */
+
+    flood:{
+
+        title:"FLOOD",
+
+        image:
+        "https://commons.wikimedia.org/wiki/Special:Redirect/file/Flood%20Water%20on%20Main%20road.jpg",
+
+        guidelines:[
+            "Move to higher ground.",
+            "Follow official flood warnings.",
+            "Keep emergency food and water ready.",
+            "Avoid walking through flood water."
+        ],
+
+        dos:[
+            "Keep an emergency kit.",
+            "Switch off electricity safely.",
+            "Listen to authorities.",
+            "Help elderly people."
+        ],
+
+        donts:[
+            "Do not enter fast-moving water.",
+            "Do not touch electrical wires.",
+            "Do not drink untreated water.",
+            "Do not ignore warnings."
+        ]
+
+    },
+
+
+    /* ---------- EARTHQUAKE ---------- */
+
+    earthquake:{
+
+        title:"EARTHQUAKE",
+
+        image:
+        "https://commons.wikimedia.org/wiki/Special:Redirect/file/Earthquake%20damage%201.jpg",
+
+        guidelines:[
+            "Stay calm during an earthquake.",
+            "Follow Drop, Cover and Hold.",
+            "Stay away from damaged buildings.",
+            "Follow emergency instructions."
+        ],
+
+        dos:[
+            "Drop to the ground.",
+            "Cover your head and neck.",
+            "Hold a strong table or desk.",
+            "Move to an open area after shaking."
+        ],
+
+        donts:[
+            "Do not use elevators.",
+            "Do not stand near windows.",
+            "Do not run during shaking.",
+            "Do not enter damaged buildings."
+        ]
+
+    },
+
+
+    /* ---------- FOREST FIRE ---------- */
+
+    fire:{
+
+        title:"FOREST FIRE",
+
+        image:
+        "https://commons.wikimedia.org/wiki/Special:Redirect/file/The%20Forest%20Fire.jpg",
+
+        guidelines:[
+            "Monitor forest fire warnings.",
+            "Evacuate when authorities instruct you.",
+            "Move away from smoke and fire.",
+            "Keep emergency supplies ready."
+        ],
+
+        dos:[
+            "Follow evacuation routes.",
+            "Cover your nose and mouth from smoke.",
+            "Keep doors and windows closed.",
+            "Inform emergency services."
+        ],
+
+        donts:[
+            "Do not enter burning forest areas.",
+            "Do not try to fight a large forest fire.",
+            "Do not ignore evacuation orders.",
+            "Do not throw cigarettes in forests."
+        ]
+
+    },
+
+
+    /* ---------- CYCLONE ---------- */
+
+    cyclone:{
+
+        title:"CYCLONE",
+
+        image:
+        "https://commons.wikimedia.org/wiki/Special:Redirect/file/Katrina%202005-08-28%201410Z.jpg",
+
+        guidelines:[
+            "Monitor cyclone warnings.",
+            "Secure doors and windows.",
+            "Move to a shelter if required.",
+            "Keep emergency supplies ready."
+        ],
+
+        dos:[
+            "Store drinking water.",
+            "Charge your mobile phone.",
+            "Stay indoors.",
+            "Follow evacuation instructions."
+        ],
+
+        donts:[
+            "Do not go outside during the cyclone.",
+            "Do not stand near windows.",
+            "Do not travel unnecessarily.",
+            "Do not spread fake information."
+        ]
+
+    },
+
+
+    /* ---------- LANDSLIDE ---------- */
+
+    landslide:{
+
+        title:"LANDSLIDE",
+
+        image:
+        "https://commons.wikimedia.org/wiki/Special:Redirect/file/Landslide%20on%20Shoghi%20Bypass.jpg",
+
+        guidelines:[
+            "Watch for ground cracks.",
+            "Stay away from steep slopes.",
+            "Follow landslide warnings.",
+            "Evacuate when instructed."
+        ],
+
+        dos:[
+            "Move to stable ground.",
+            "Stay alert during heavy rain.",
+            "Keep emergency supplies.",
+            "Inform authorities."
+        ],
+
+        donts:[
+            "Do not stay near unstable slopes.",
+            "Do not cross landslide debris.",
+            "Do not approach damaged buildings.",
+            "Do not ignore warnings."
+        ]
+
+    },
+
+
+    /* ---------- DROUGHT ---------- */
+
+    drought:{
+
+        title:"DROUGHT",
+
+        image:
+        "https://commons.wikimedia.org/wiki/Special:Redirect/file/Drought.jpg",
+
+        guidelines:[
+            "Save water.",
+            "Follow water conservation rules.",
+            "Store water safely.",
+            "Use efficient irrigation."
+        ],
+
+        dos:[
+            "Repair leaking taps.",
+            "Use water carefully.",
+            "Reuse water when possible.",
+            "Use drip irrigation."
+        ],
+
+        donts:[
+            "Do not waste water.",
+            "Do not leave taps running.",
+            "Do not over-irrigate crops.",
+            "Do not pollute water sources."
+        ]
+
+    }
+
+};
+
+
+
+/* ================================================= */
+/* GET STARTED */
+/* ================================================= */
+
+function showDisasters(){
+
+    document.getElementById("home").style.display="none";
+
+    document.getElementById("disasters").style.display="block";
+
+}
+
+
+
+/* ================================================= */
+/* SHOW THIRD PAGE */
+/* ================================================= */
+
+function showDetails(type){
+
+    let d = data[type];
+
+
+    /* Hide second page */
+
+    document.getElementById("disasters").style.display="none";
+
+
+    /* Show third page */
+
+    document.getElementById("details").style.display="block";
+
+
+    /* Disaster name */
+
+    document.getElementById("disasterTitle").innerText=d.title;
+
+
+    /* Disaster image */
+
+    document.getElementById("disasterImage").src=d.image;
+
+
+    /* IMPORTANT:
+       SELECTED REAL IMAGE
+       BECOMES BACKGROUND
+    */
+
+    document.getElementById("details").style.backgroundImage =
+        "linear-gradient(rgba(0,0,0,0.68),rgba(0,0,0,0.68)),url(\""
+        + d.image +
+        "\")";
+
+
+    /* Guidelines */
+
+    document.getElementById("guidelines").innerHTML="";
+
+    d.guidelines.forEach(function(point){
+
+        document.getElementById("guidelines").innerHTML +=
+        "<li>"+point+"</li>";
+
+    });
+
+
+    /* Do's */
+
+    document.getElementById("dos").innerHTML="";
+
+    d.dos.forEach(function(point){
+
+        document.getElementById("dos").innerHTML +=
+        "<li>"+point+"</li>";
+
+    });
+
+
+    /* Don'ts */
+
+    document.getElementById("donts").innerHTML="";
+
+    d.donts.forEach(function(point){
+
+        document.getElementById("donts").innerHTML +=
+        "<li>"+point+"</li>";
+
+    });
+
+}
+
+
+
+/* ================================================= */
+/* BACK TO DISASTERS */
+/* ================================================= */
+
+function backToDisasters(){
+
+    document.getElementById("details").style.display="none";
+
+    document.getElementById("disasters").style.display="block";
+
+}
+
+</script>
+
+
+</body>
+</html>
